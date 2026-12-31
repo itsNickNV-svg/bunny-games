@@ -185,6 +185,48 @@ h1{font-size:clamp(40px,8vmin,80px);color:#fff;text-shadow:0 6px 0 #ff5d73}
  #wardrobe{flex:1;width:100%;min-height:0;height:auto}
  #items{grid-auto-rows:150px}
 }
+#cards.life{display:flex}
+.scene{position:relative;width:100%;height:100%;border-radius:40px;box-shadow:0 9px 0 #0002;overflow:hidden;touch-action:none;container-type:size}
+#bedroom{background:linear-gradient(#fdeccf 0 40%,#d9a86c 40%)}
+.thing{position:absolute;border:0;background:none;font-size:13cqmin;line-height:1;touch-action:none;z-index:3}
+#bin{position:absolute;right:3%;bottom:4%;font-size:26cqmin;line-height:1}
+#bed{position:absolute;right:4%;top:14%;width:46%;height:38%}
+#mattress{position:absolute;left:0;right:0;bottom:0;height:62%;background:#fff;border-radius:18px;border-bottom:18px solid #a86f35}
+#pillow,#blanket{position:absolute;border:0;transition:all .5s}
+#pillow{left:3%;bottom:52%;width:28%;height:28%;border-radius:40%;background:#ffd54a}
+#blanket{left:32%;right:0;width:68%;bottom:12%;height:52%;border-radius:18px;background:repeating-linear-gradient(45deg,#7ec8ff 0 18px,#5ab0f0 18px 36px)}
+#pillow.messy{transform:translate(-40%,190%) rotate(-35deg)}
+#blanket.messy{transform:translate(-30%,75%) rotate(14deg) skewX(20deg) scale(.8)}
+.glow{animation:glow 1s infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 16px #ffb300) brightness(1.1)}}
+.dirt{position:absolute;width:15cqmin;height:12cqmin;transform:translate(-20%,-20%);background:#8b7355;clip-path:polygon(50% 0,60% 24%,84% 12%,78% 38%,100% 50%,76% 62%,88% 90%,60% 76%,46% 100%,36% 74%,10% 86%,22% 60%,0 46%,26% 36%,14% 10%,40% 24%);pointer-events:none;z-index:2}
+.dirt.small{width:7cqmin;height:5.5cqmin;z-index:3}
+#sink{background:linear-gradient(#cdeeff 0 68%,#fff 68%)}
+#sink button{position:absolute;border:0;background:none;line-height:1;z-index:4}
+#tap{left:50%;top:1%;translate:-50% 0;width:30cqmin;margin-left:-7.5cqmin}
+#tap svg{width:100%;display:block}
+#water{position:absolute;left:calc(50% - 3cqmin);top:24%;width:6cqmin;height:62%;border-radius:4cqmin;background:repeating-linear-gradient(#7fd0ff 0 14px,#b9e6ff 14px 26px);animation:flow .4s linear infinite;z-index:1}
+#water[hidden]{display:none}
+@keyframes flow{to{background-position:0 26px}}
+#hands{position:absolute;left:18%;right:18%;top:34%;bottom:6%;display:flex;justify-content:center;gap:4%;z-index:2}
+#hands svg{height:100%;width:48%}
+#hands.wet{filter:drop-shadow(0 8px 3px #4aa8ff)}
+#foam{position:absolute;inset:0;pointer-events:none;z-index:3;transition:transform 1.6s,opacity 1.6s}
+#foam.rinse{transform:translateY(40%);opacity:0}
+#foam:not(.rinse){transition:none}
+#foam i{position:absolute;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e6f7ffdd);border:2px solid #bfe3ff;translate:-50% -50%}
+.tool_{bottom:6%;font-size:17cqmin}
+#soap{left:2%}
+#towel{right:2%;width:20cqmin}
+#towel svg{width:100%}
+#snack{position:absolute;inset:0;display:grid;place-items:center;font-size:45cqmin;animation:pop .6s}
+#cards.listen{display:flex;flex-direction:column;gap:18px}
+#parent{flex:1.3;min-height:0;position:relative;display:flex;justify-content:center;align-items:flex-end;gap:10px}
+#parent svg{height:100%;min-width:0}
+#bubble{align-self:flex-start;font-size:clamp(50px,11vmin,110px);animation:breathe 1.6s infinite}
+#picks{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+#picks .card{font-size:clamp(60px,13vmin,140px)}
+#picks .x{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;color:#d5001c}
 </style>
 </head>
 <body>
@@ -211,7 +253,7 @@ h1{font-size:clamp(40px,8vmin,80px);color:#fff;text-shadow:0 6px 0 #ff5d73}
  <button id="close">Done</button>
 </div></div>
 
-<script src="voices.js?v=7"></script>
+<script src="voices.js?v=8"></script>
 <script>
 const $=s=>document.querySelector(s);
 const INK='#2b2230';
@@ -311,6 +353,15 @@ Object.assign(T.en,{tidy:"Let's tidy Elina's room!",clean:'All clean! Thank you!
 Object.assign(T.bg,{tidy:'Да подредим стаята на Елина!',clean:'Всичко е подредено! Благодаря!',dressup:'Да облечем Елина!',lovely:'Елина изглежда прекрасно!',more:'Трябват ти още морковчета. Хайде да играем!',toy:{doll:'Кукла',rabbit:'Зайче',car:'Количка',puzzle:'Пъзел',book:'Книжка',pencil:'Молив',pen:'Химикалка'}});
 Object.assign(T.ro,{tidy:'Să facem ordine în camera Elinei!',clean:'Totul e în ordine! Mulțumesc!',dressup:'Hai s-o îmbrăcăm pe Elina!',lovely:'Elina arată minunat!',more:'Îți mai trebuie morcovi. Hai să ne jucăm!',toy:{doll:'Păpușă',rabbit:'Iepuraș',car:'Mașină',puzzle:'Puzzle',book:'Carte',pencil:'Creion',pen:'Pix'}});
 for(const [k,w] of [['en','Draw the number'],['bg','Нарисувай числото'],['ro','Desenează numărul']])T[k].write=L[k].nums.map(n=>`${w} ${n}!`);
+Object.assign(T.en,{clean_:["Let's clean the room! Put the rubbish in the bin!",'Now wipe away the dirt!','Now make the bed!'],tidied:'Well done! A clean room is a happy room!',
+ wash:['Wash your hands before eating! Turn on the water!','Take the soap!','Rub, rub, rub!','Turn on the water and rinse!','Dry your hands with the towel!'],washed:'Clean hands! Now we can eat!',
+ ask:['Elina, please bring your shoes.','Elina, please brush your teeth.','Elina, please put on your jacket.','Elina, please put away your book.','Elina, please drink some water.','Elina, please pick up your teddy bear.','Elina, please put on your socks.','Elina, it is time for bed.'],thanks:'Thank you!',listened:'Thank you for listening to mum and dad!'});
+Object.assign(T.bg,{clean_:['Да изчистим стаята! Изхвърли боклука в кошчето!','Сега избърши мръсното!','Сега оправи леглото!'],tidied:'Браво! Чистата стая е весела стая!',
+ wash:['Измий си ръцете преди ядене! Пусни водата!','Вземи сапуна!','Търкай, търкай, търкай!','Пусни водата и изплакни!','Подсуши си ръцете с кърпата!'],washed:'Чисти ръчички! Вече можем да ядем!',
+ ask:['Елина, донеси си обувките, моля.','Елина, измий си зъбите, моля.','Елина, облечи си якето, моля.','Елина, прибери си книжката, моля.','Елина, пийни малко вода, моля.','Елина, вдигни си мечето, моля.','Елина, обуй си чорапите, моля.','Елина, време е за лягане.'],thanks:'Благодаря ти!',listened:'Благодаря, че слушаш мама и тати!'});
+Object.assign(T.ro,{clean_:['Să facem curat în cameră! Aruncă gunoiul la coș!','Acum șterge murdăria!','Acum aranjează patul!'],tidied:'Bravo! O cameră curată e o cameră veselă!',
+ wash:['Spală-te pe mâini înainte de masă! Dă drumul la apă!','Ia săpunul!','Freacă, freacă, freacă!','Dă drumul la apă și clătește!','Șterge-te pe mâini cu prosopul!'],washed:'Mâini curate! Acum putem mânca!',
+ ask:['Elina, adu-ți pantofii, te rog.','Elina, spală-te pe dinți, te rog.','Elina, îmbracă-ți geaca, te rog.','Elina, pune cartea la loc, te rog.','Elina, bea puțină apă, te rog.','Elina, ridică ursulețul, te rog.','Elina, pune-ți șosetele, te rog.','Elina, e timpul pentru culcare.'],thanks:'Mulțumesc!',listened:'Mulțumim că asculți de mami și tati!'});
 let cfg={lang:'en',max:10,choices:3,music:1};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('bunny')||'{}'))}catch(e){}
 
@@ -453,7 +504,7 @@ const flower=c=>`<svg viewBox="-50 -55 100 110"><path d="M0 0Q-6 30 0 52" stroke
 let colour=0;
 function dropBouquet(){$('#hold').classList.remove('bouq');$('#bq')?.remove()}
 /* all four games, shuffled; each plays once before any repeats, never twice in a row */
-const GAMES=['count','guess','feed','flowers','shapes','digits','family','cook','room'];
+const GAMES=['count','guess','feed','flowers','shapes','digits','family','cook','room','clean','wash','listen'];
 let playlist=[],animals=[],answer=0;
 function nextGame(){
  if(!playlist.length){playlist=shuffle([...GAMES]);if(playlist[playlist.length-1]===game)playlist.reverse()}
@@ -834,16 +885,128 @@ async function stow(b,s){
  await wait(3600);if(me===token)nextRound();
 }
 
+/* ---------- good habits: clean up, wash hands, listen to mum and dad ---------- */
+let stage=0,job=0;
+const emo=(e,cls='',st='')=>`<button class="thing ${cls}" style="${st}" aria-label="${e}">${e}</button>`;
+function cheer(line,ms=3600){
+ busy=true;const me=token;celebrate();say(line);
+ wait(ms).then(()=>{if(me===token)nextRound()});
+}
+/* drag or tap something onto a target; a tap is always enough for little hands */
+function movable(el,target,done){
+ draggable(el,(x,from,e,tap)=>{
+  if(!tap){const r=target.getBoundingClientRect();if(Math.hypot(e.clientX-r.x-r.width/2,e.clientY-r.y-r.height/2)>Math.max(r.width,r.height))return}
+  const r=target.getBoundingClientRect();x.style.pointerEvents='none';
+  x.animate([{transform:`translate(${from.x-x.getBoundingClientRect().x}px,${from.y-x.getBoundingClientRect().y}px)`},{transform:`translate(${r.x+r.width/2-x.getBoundingClientRect().x-x.offsetWidth/2}px,${r.y+r.height/2-x.getBoundingClientRect().y-x.offsetHeight/2}px) scale(.2)`}],{duration:380,fill:'forwards'}).onfinish=()=>{x.remove();done()};
+ });
+}
+/* wipe something away by rubbing over it */
+function rubbable(area,spots,done){
+ let id=null,px,py,left_=spots.length;spots.forEach(s=>s.life=1);
+ area.onpointerdown=e=>{if(busy)return;id=e.pointerId;area.setPointerCapture(id);px=e.clientX;py=e.clientY};
+ area.onpointermove=e=>{
+  if(e.pointerId!==id||busy)return;const d=Math.hypot(e.clientX-px,e.clientY-py);px=e.clientX;py=e.clientY;
+  spots.forEach(s=>{if(s.life<=0)return;const r=s.getBoundingClientRect();
+   if(Math.hypot(e.clientX-r.x-r.width/2,e.clientY-r.y-r.height/2)<r.width*.75){s.life-=d/(r.width*5);s.style.opacity=Math.max(0,s.life);
+    if(s.life<=0){tone(700+rnd(300),0,.12);if(!--left_){area.onpointermove=area.onpointerdown=null;done()}}}});
+ };
+ area.onpointerup=area.onpointercancel=()=>id=null;
+}
+
+function cleanRound(){
+ document.body.style.background='#e3f4ff';$('#num').textContent='🧹';stage=0;
+ const box=$('#cards');
+ box.innerHTML=`<div class="scene" id="bedroom"><div id="bed"><div id="mattress"></div><button id="pillow" class="messy" aria-label="pillow"></button><button id="blanket" class="messy" aria-label="blanket"></button></div><div id="bin">🗑️</div></div>`;
+ const sc=$('#bedroom'),me=token,t=()=>T[cfg.lang];
+ const next=(s,f)=>{busy=true;tone(880,0,.3);wait(600).then(()=>{if(me!==token)return;stage=s;busy=false;f();prompt_()})};
+ const litter=['🍌','🥤','📄','🍬','🧃','🍎'],where=[[6,58],[24,76],[42,62],[55,80],[14,38],[62,56]];
+ let n=litter.length;
+ litter.forEach((l,i)=>{sc.insertAdjacentHTML('beforeend',emo(l,'',`left:${where[i][0]}%;top:${where[i][1]}%`));const el=sc.lastElementChild;
+  movable(el,$('#bin'),()=>{if(me!==token)return;tone(300+i*80,0,.2,'triangle');if(!--n)next(1,dirt)})});
+ function dirt(){
+  const spots=[[12,48],[34,70],[52,52],[60,76]].map(([x,y])=>{sc.insertAdjacentHTML('beforeend',`<i class="dirt" style="left:${x}%;top:${y}%"></i>`);return sc.lastElementChild});
+  rubbable(sc,spots,()=>next(2,bed));
+ }
+ function bed(){
+  let m=2;['#pillow','#blanket'].forEach(q=>{const el=$(q);el.classList.add('glow');el.onclick=()=>{if(busy||!el.classList.contains('messy'))return;el.classList.remove('messy','glow');tone(520,0,.2);if(!--m){stage=3;$('#bin').textContent='🗑️';cheer(t().tidied)}}});
+ }
+ busy=false;prompt_();
+}
+
+const HAND=flip=>`<svg viewBox="0 0 120 150" style="${flip?'transform:scaleX(-1)':''}"><g fill="#ffd9bf" stroke="#e0a988" stroke-width="3"><rect x="24" y="10" width="18" height="70" rx="9"/><rect x="44" y="2" width="18" height="76" rx="9"/><rect x="64" y="8" width="18" height="70" rx="9"/><rect x="84" y="24" width="16" height="58" rx="8"/><rect x="2" y="62" width="44" height="20" rx="10" transform="rotate(32 24 72)"/><rect x="24" y="60" width="76" height="72" rx="28"/></g></svg>`;
+function washRound(){
+ document.body.style.background='#dff7f7';$('#num').textContent='🧼';stage=0;
+ const box=$('#cards'),me=token;
+ box.innerHTML=`<div class="scene" id="sink"><button id="tap" aria-label="water tap"><svg viewBox="0 0 120 90"><path d="M20 90V46q0-20 20-20h38q24 0 24 24v12H82v-8q0-6-8-6H46v42z" fill="#aab6c6" stroke="#77859a" stroke-width="4" stroke-linejoin="round"/><path d="M48 26V12" stroke="#77859a" stroke-width="8"/><rect x="28" y="4" width="40" height="13" rx="6" fill="#4aa8ff"/></svg></button><div id="water" hidden></div>
+  <div id="hands">${HAND()}${HAND(true)}</div><div id="foam"></div><button class="tool_" id="soap" aria-label="soap">🧼</button><button class="tool_" id="towel" aria-label="towel"><svg viewBox="0 0 60 70"><rect x="2" y="4" width="56" height="7" rx="3" fill="#8b95a5"/><rect x="9" y="9" width="42" height="56" rx="5" fill="#ff8fb0"/><path d="M9 48h42M9 55h42" stroke="#fff" stroke-width="4"/></svg></button></div>`;
+ const hands=$('#hands'),foam=$('#foam');
+ const spots=[[30,52],[40,66],[35,78],[62,55],[68,72],[58,80]].map(([x,y])=>{$('#sink').insertAdjacentHTML('beforeend',`<i class="dirt small" style="left:${x}%;top:${y-4}%"></i>`);return $('#sink').lastElementChild});
+ const want_=['#tap','#soap','#hands','#tap','#towel'];
+ const glow=()=>{box.querySelectorAll('.glow').forEach(e=>e.classList.remove('glow'));$(want_[stage])?.classList.add('glow')};
+ const go=s=>{stage=s;tone(880,0,.2);glow();prompt_()};
+ $('#tap').onclick=()=>{if(busy)return;
+  if(stage===0){$('#water').hidden=false;go(1)}
+  else if(stage===3){$('#water').hidden=false;foam.classList.add('rinse');spots.forEach(s=>s.remove());busy=true;wait(1800).then(()=>{if(me!==token)return;foam.innerHTML='';$('#water').hidden=true;hands.classList.add('wet');busy=false;go(4)})}
+ };
+ $('#soap').onclick=()=>{if(busy||stage!==1)return;$('#water').hidden=true;go(2);
+  let travelled=0,px,py,down=false;const sc=$('#sink');
+  sc.onpointerdown=e=>{down=true;px=e.clientX;py=e.clientY;sc.setPointerCapture(e.pointerId)};
+  sc.onpointerup=sc.onpointercancel=()=>down=false;
+  sc.onpointermove=e=>{
+   if(!down||stage!==2||busy)return;const d=Math.hypot(e.clientX-px,e.clientY-py),r=hands.getBoundingClientRect();px=e.clientX;py=e.clientY;
+   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;
+   const before=travelled/90|0;travelled+=d;
+   if((travelled/90|0)>before){const s=sc.getBoundingClientRect();foam.insertAdjacentHTML('beforeend',`<i style="left:${e.clientX-s.x+rnd(60)-30}px;top:${e.clientY-s.y+rnd(60)-30}px;width:${30+rnd(34)}px"></i>`);tone(600+rnd(500),0,.06)}
+   spots.forEach(q=>q.style.opacity=Math.max(0,1-travelled/2400));
+   if(travelled>2400){sc.onpointermove=null;go(3)}
+  };
+ };
+ $('#towel').onclick=()=>{if(busy||stage!==4)return;stage=5;busy=true;hands.classList.remove('wet');box.querySelectorAll('.glow').forEach(e=>e.classList.remove('glow'));
+  confetti(30);say(T[cfg.lang].washed);
+  wait(3200).then(()=>{if(me!==token)return;$('#sink').innerHTML='<div id="snack">🍎</div>';eat();cheer(L[cfg.lang].yum,4200)});
+ };
+ glow();busy=false;prompt_();
+}
+
+const PARENT=mum=>`<svg viewBox="0 0 100 130">${mum?'<path d="M18 92C2 20 26 2 50 2s48 18 32 90z" fill="#6b3f26"/>':''}
+ <path d="M14 130q0-46 36-46t36 46z" fill="${mum?'#e8607a':'#3f7fe8'}"/><circle cx="50" cy="50" r="33" fill="#ffd9bf"/>
+ <path d="${mum?'M17 48C18 14 40 14 52 16s34 8 31 34C68 46 62 36 58 28 48 42 32 48 17 48z':'M17 46C12 8 48 6 60 12c20 0 28 16 23 34C74 30 66 26 56 28 40 32 26 30 17 46z'}" fill="${mum?'#6b3f26':'#3b2a20'}"/>
+ ${O(39,52,4)}${O(61,52,4)}${K('M39 66q11 10 22 0','#8b3a3a',3)}${mum?'<circle cx="17" cy="64" r="4" fill="#ffd54a"/><circle cx="83" cy="64" r="4" fill="#ffd54a"/>':K('M36 76q14 10 28 0','#3b2a2055',5)}</svg>`;
+const ASK=['👟','🪥','🧥','📕','🥛','🧸','🧦','🛏️'];
+let asks=[],ask=0;
+function listenRound(){
+ document.body.style.background='#fff1d6';$('#num').textContent='👂';
+ if(!asks.length)asks=shuffle([...ASK.keys()]);
+ let turn=0;const box=$('#cards'),me=token;
+ const show=()=>{
+  if(!asks.length)asks=shuffle([...ASK.keys()]);ask=asks.pop();
+  const opts=shuffle([ask,...shuffle([...ASK.keys()].filter(i=>i!==ask)).slice(0,2)]),mum=ask%2===0;
+  box.innerHTML=`<div id="parent">${PARENT(mum)}<div id="bubble">💬</div></div><div id="picks">${opts.map(i=>`<button class="card" data-i="${i}" aria-label="${ASK[i]}">${ASK[i]}</button>`).join('')}</div>`;
+  $('#bubble').onclick=()=>{if(!busy)prompt_()};
+  box.querySelectorAll('#picks button').forEach(b=>b.onclick=()=>{
+   if(busy)return;
+   if(+b.dataset.i!==ask)return nope(b,[T[cfg.lang].no]);
+   b.classList.add('right');busy=true;
+   if(++turn<3){tone(880,0,.3);say(T[cfg.lang].thanks);wait(2200).then(()=>{if(me!==token)return;busy=false;show();prompt_()})}
+   else cheer(T[cfg.lang].listened);
+  });
+ };
+ show();busy=false;prompt_();
+}
+
 function nextRound(){
  token++;game=nextGame();
  tidy();const box=$('#cards');
- if(game!=='count')box.className={feed:'feeding',flowers:'feeding',guess:'guess',shapes:'trace',digits:'trace',family:'family',cook:'cook',room:'rooms'}[game];
+ if(game!=='count')box.className={feed:'feeding',flowers:'feeding',guess:'guess',shapes:'trace',digits:'trace',family:'family',cook:'cook',room:'rooms',clean:'life',wash:'life',listen:'listen'}[game];
  if(game==='feed'||game==='flowers')return collectRound();
  if(game==='guess')return guessRound();
  if(game==='shapes'||game==='digits')return shapeRound();
  if(game==='family')return familyRound();
  if(game==='cook')return cookRound();
  if(game==='room')return roomRound();
+ if(game==='clean')return cleanRound();
+ if(game==='wash')return washRound();
+ if(game==='listen')return listenRound();
  target=pickNumber();
  if(!done[target]||!done[target].length)done[target]=shuffle([0,1,2,3]);
  let v=done[target].pop();
@@ -876,6 +1039,7 @@ const prompt_=()=>{
  if(game==='guess')say(l.who);else if(game==='flowers'||game==='feed')say(request());
  else if(game==='shapes')say(t.shape[shape]);else if(game==='digits')say(t.write[digit-1]);else if(game==='family')say(t.family);
  else if(game==='room')say(t.tidy);
+ else if(game==='clean')say(t.clean_[Math.min(stage,2)]);else if(game==='wash')say(t.wash[Math.min(stage,4)]);else if(game==='listen')say(t.ask[ask]);
  else if(game==='cook')say(step_==='mix'?t.meal[R_.id]:step_==='work'?t[R_.tool]:t.top);
  else say(l.find(target,theme.id));
 };
