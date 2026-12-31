@@ -69,6 +69,14 @@ h1{font-size:clamp(40px,8vmin,80px);color:#fff;text-shadow:0 6px 0 #ff5d73}
 #hold.bouq>*:not(#bq):not(circle){display:none}
 #basket .slot:not(:empty)::before{display:none}
 #flowers svg{width:150px;height:150px}
+#play{border:0;width:190px;height:190px;border-radius:50%;background:#44c96b;box-shadow:0 12px 0 #2a8f48;display:grid;place-items:center}
+#cards.guess{display:flex;flex-direction:column;gap:18px}
+#mystery{flex:1.5;min-height:0;background:#fffdf7;border-radius:44px;box-shadow:0 9px 0 #0002;padding:18px}
+#mystery svg{width:100%;height:100%;display:block;filter:brightness(0);transition:filter .5s}
+#mystery.shown svg{filter:none;animation:pop .6s}
+#choices{flex:1;min-height:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:16px}
+#choices .card{padding:12px}
+#choices .card svg{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px)}
 .confetti{position:fixed;top:-20px;width:14px;height:20px;border-radius:4px;z-index:4;pointer-events:none}
 @media (orientation:portrait){
  #app{grid-template-columns:1fr;grid-template-rows:auto 1fr 30% auto;grid-template-areas:"top" "cards" "girl" "stars"}
@@ -87,11 +95,7 @@ h1{font-size:clamp(40px,8vmin,80px);color:#fff;text-shadow:0 6px 0 #ff5d73}
  <div id="cards"></div>
  <div id="stars"></div>
 </main>
-<div class="overlay" id="start"><h1>Bunny Games</h1><div class="row" data-k="lang"><button data-v="en">English</button><button data-v="bg">Български</button><button data-v="ro">Română</button></div><div id="menu">
- <button class="game" id="play" aria-label="Counting game"><svg viewBox="0 0 100 100"></svg><span>123</span></button>
- <button class="game" id="feed" aria-label="Feed the bunny"><svg viewBox="-50 -55 100 100"><use href="#apple" x="-50" y="-55" width="100" height="110"/></svg><span>+1</span></button>
- <button class="game" id="flowers" aria-label="Flower bouquet"><svg viewBox="-50 -55 100 110"></svg></button>
-</div></div>
+<div class="overlay" id="start"><h1>Bunny Games</h1><div class="row" data-k="lang"><button data-v="en">English</button><button data-v="bg">Български</button><button data-v="ro">Română</button></div><button id="play" aria-label="Play"><svg width="90" height="90" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></button></div>
 <button id="gear" aria-label="Parent settings, hold 2 seconds">&#9881;</button>
 <div class="overlay" id="panel" hidden><div class="box">
  <strong>For parents</strong>
@@ -102,7 +106,7 @@ h1{font-size:clamp(40px,8vmin,80px);color:#fff;text-shadow:0 6px 0 #ff5d73}
  <button id="close">Done</button>
 </div></div>
 
-<script src="voices.js?v=3"></script>
+<script src="voices.js?v=4"></script>
 <script>
 const $=s=>document.querySelector(s);
 const INK='#2b2230';
@@ -136,6 +140,10 @@ L.bg.pickF=(n,c)=>n===1?`Откъсни едно ${['червено','жълто
 L.bg.that=c=>`Това е ${['червено','жълто','синьо','розово'][c]}!`;L.bg.bouq='Какъв красив букет! Благодаря!';
 L.ro.pickF=(n,c)=>n===1?`Culege o floare ${['roșie','galbenă','albastră','roz'][c]}!`:`Culege ${n===2?'două':L.ro.nums[n-1]} flori ${['roșii','galbene','albastre','roz'][c]}!`;
 L.ro.that=c=>`Aceasta este ${['roșie','galbenă','albastră','roz'][c]}!`;L.ro.bouq='Ce buchet frumos! Mulțumesc!';
+/* who is hiding? names in the order of ZOO */
+L.en.who='Who is hiding?';L.en.its=i=>`It's ${['an elephant','a giraffe','a duck','a fish','a turtle','a snail','a rabbit','a cat','a whale','a butterfly','a frog','a penguin'][i]}!`;
+L.bg.who='Кой се крие?';L.bg.its=i=>`Това е ${['слон','жираф','патица','риба','костенурка','охлюв','заек','котка','кит','пеперуда','жаба','пингвин'][i]}!`;
+L.ro.who='Cine se ascunde?';L.ro.its=i=>`Este ${['un elefant','o girafă','o rață','un pește','o broască țestoasă','un melc','un iepure','o pisică','o balenă','un fluture','o broască','un pinguin'][i]}!`;
 let cfg={lang:'en',max:10,choices:3,music:1};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('bunny')||'{}'))}catch(e){}
 
@@ -236,6 +244,27 @@ async function eat(){
 (function idle(){setTimeout(()=>{if(!document.hidden)eat();idle()},6000+Math.random()*4000)})();
 setInterval(()=>{const e=$('#eyes');e.style.transformOrigin='150px 206px';e.style.transform='scaleY(.1)';setTimeout(()=>e.style.transform='',130)},3700);
 
+/* ---------- animals for "who is hiding" (clear outlines) ---------- */
+const O=(x,y,r=4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${INK}"/><circle cx="${x+r*.3}" cy="${y-r*.3}" r="${r*.3}" fill="#fff"/>`;
+const E=(x,y,rx,ry,f,rot=0)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" transform="rotate(${rot} ${x} ${y})"/>`;
+const R=(x,y,w,h,f,r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+const P=(d,f)=>`<path d="${d}" fill="${f}"/>`;
+const K=(d,c,w)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const ZOO=[
+ /* elephant */ svg(K('M14 52q-9 4-8 16','#8fa3bd',4)+E(40,54,30,23,'#a9bcd4')+R(16,62,12,28,'#a9bcd4')+R(33,66,12,26,'#8fa3bd')+R(52,62,12,28,'#a9bcd4')+E(69,42,21,22,'#a9bcd4')+K('M82 46q14 20 6 36q-3 6 7 3','#a9bcd4',10)+E(58,42,12,18,'#8fa3bd',-12)+O(75,35)),
+ /* giraffe */ svg(R(22,66,7,30,'#f5b93c')+R(33,66,7,30,'#d99a22')+R(47,66,7,30,'#f5b93c')+R(58,66,7,30,'#d99a22')+E(42,66,26,15,'#f5b93c')+P('M52 62L63 14 76 17 66 68z','#f5b93c')+E(77,18,16,10,'#f5b93c',18)+K('M67 11L64 2M74 10L76 2','#a8662a',4)+E(36,62,6,5,'#a8662a')+E(52,72,5,4,'#a8662a')+E(63,44,4,5,'#a8662a')+E(68,27,3,4,'#a8662a')+O(76,15,3.5)),
+ /* duck */ svg(K('M42 84v10h8M58 84v10h8','#f28c28',5)+E(46,66,34,22,'#ffd93b')+P('M18 62L2 42 30 50z','#ffd93b')+'<circle cx="68" cy="32" r="21" fill="#ffd93b"/>'+P('M84 30q18 2 14 10-8 6-18 0z','#f28c28')+E(42,64,18,11,'#f4c21f',-10)+O(72,27)),
+ /* fish */ svg(P('M24 50L2 24q8 26 0 52z','#ff8a3d')+P('M42 30q14-22 34-4z','#ff8a3d')+P('M48 72q10 18 24 4z','#ff8a3d')+E(58,50,38,27,'#ffa94d')+K('M70 30q-14 20 0 40','#ff8a3d',4)+O(79,44,5)+K('M84 61q6 2 10-2',INK,3)),
+ /* turtle */ svg(R(20,66,13,20,'#7ac96b',6)+R(60,66,13,20,'#7ac96b',6)+P('M16 68L3 76 18 74z','#7ac96b')+'<circle cx="84" cy="54" r="14" fill="#7ac96b"/>'+P('M10 70Q14 22 46 22T82 70Z','#3f9d52')+K('M30 34l8 16-14 18M62 34l-8 16 14 18M38 50h16','#2f7a3f',4)+O(88,50,3.5)),
+ /* snail */ svg(P('M4 90q4-12 22-12h44q4-24 14-30 14 2 12 20-4 24-20 24z','#f6c89a')+K('M80 50l-5-28M90 52l8-26','#f6c89a',5)+'<circle cx="75" cy="20" r="6" fill="#f6c89a"/><circle cx="98" cy="24" r="6" fill="#f6c89a"/><circle cx="42" cy="52" r="32" fill="#c9785d"/>'+K('M42 52q10 0 8 10t-18 6-10-22 24-20 28 18','#8d4a37',5)+O(84,62,3.5)),
+ /* rabbit */ svg(E(46,23,8,24,'#d9d2df',-8)+E(65,23,8,24,'#d9d2df',14)+E(46,23,3,17,'#ffb3c6',-8)+'<circle cx="17" cy="73" r="11" fill="#fff" stroke="#d9d2df" stroke-width="3"/>'+E(40,71,28,22,'#d9d2df')+'<circle cx="59" cy="52" r="22" fill="#d9d2df"/>'+E(40,92,17,6,'#c4bccd')+E(68,91,11,6,'#c4bccd')+O(68,47)+E(81,55,4,3,'#ff8fab')),
+ /* cat */ svg(K('M28 82Q2 82 8 56q4-16-2-26','#8b8794',10)+E(48,70,24,24,'#a5a1ae')+P('M38 36L36 4 58 22zM82 36L84 4 62 22z','#a5a1ae')+E(60,40,26,23,'#a5a1ae')+O(50,37)+O(70,37)+E(60,48,4,3,'#ff8fab')+K('M44 48L24 44M44 53L26 56M76 48l20-4M76 53l18 3','#6d6976',2)+R(38,84,13,13,'#8b8794',6)+R(56,84,13,13,'#8b8794',6)),
+ /* whale */ svg(K('M62 28q0-20-14-18M62 28q2-20 16-16','#58b7f0',5)+P('M22 58Q6 54 4 30q12 6 14 12 4-8 16-10-4 20-6 28z','#4a86c8')+P('M16 58q4-30 46-30t36 30q-6 30-40 30T16 58z','#4a86c8')+P('M30 70q24 14 66-6-10 24-38 24-20 0-28-18z','#d8ecff')+O(80,52,5)+K('M76 66q8 4 16-2',INK,3)),
+ /* butterfly */ svg(E(27,34,25,23,'#b07cff',25)+E(73,34,25,23,'#b07cff',-25)+E(30,70,19,19,'#ff7ec0')+E(70,70,19,19,'#ff7ec0')+'<circle cx="26" cy="34" r="8" fill="#ffd54a"/><circle cx="74" cy="34" r="8" fill="#ffd54a"/>'+R(44,28,12,60,'#4b3b52',6)+'<circle cx="50" cy="27" r="11" fill="#4b3b52"/>'+K('M46 18Q40 4 30 8M54 18q6-14 16-10','#4b3b52',3.5)+'<circle cx="46" cy="25" r="2.5" fill="#fff"/><circle cx="55" cy="25" r="2.5" fill="#fff"/>'),
+ THEMES[1].art,
+ /* penguin with flippers, so its outline is clear */ THEMES[3].art.replace('>',()=>'>'+P('M16 40Q-4 54 2 74q10-4 18-12zM84 40q20 14 14 34-10-4-18-12z','#35507a')+K('M50 8q-2-7 6-8','#35507a',4))
+];
+
 /* ---------- game ---------- */
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 let bag=[],done={},target,theme,misses=0,busy=true,stars=0,last,token=0;
@@ -292,11 +321,42 @@ function celebrate(){
  const b=$('#body');b.classList.add('jump');setTimeout(()=>b.classList.remove('jump'),1900);
  confetti(40);addStar();
 }
+/* all four games, shuffled; each plays once before any repeats, never twice in a row */
+const GAMES=['count','guess','feed','flowers'];
+let playlist=[],animals=[],answer=0;
+function nextGame(){
+ if(!playlist.length){playlist=shuffle([...GAMES]);if(playlist[playlist.length-1]===game)playlist.reverse()}
+ return playlist.pop();
+}
+function guessRound(){
+ if(!animals.length){animals=shuffle([...ZOO.keys()]);if(animals[animals.length-1]===answer)animals.reverse()}
+ answer=animals.pop();misses=0;
+ const opts=shuffle([answer,...shuffle([...ZOO.keys()].filter(i=>i!==answer)).slice(0,cfg.choices-1)]);
+ document.body.style.background='#ffe9a8';$('#num').textContent='?';
+ const box=$('#cards');box.innerHTML=`<div id="mystery">${ZOO[answer]}</div><div id="choices"></div>`;
+ opts.forEach(i=>{const b=document.createElement('button');b.className='card';b.dataset.a=i;b.setAttribute('aria-label',L.en.its(i).slice(5,-1));b.innerHTML=ZOO[i];b.onclick=()=>guess(b,i);$('#choices').appendChild(b)});
+ busy=false;prompt_();
+}
+async function guess(card,i){
+ if(busy||card.classList.contains('wrong'))return;
+ if(i!==answer){
+  card.classList.add('wrong');tone(220,0,.25,'triangle');say(L[cfg.lang].its(i));
+  const right=$('#choices .card[data-a="'+answer+'"]');setTimeout(()=>right.classList.add('hint'),++misses>1||cfg.choices<3?0:4000);
+  return;
+ }
+ busy=true;const me=token;
+ document.querySelectorAll('#choices .card').forEach(c=>{c.classList.remove('hint');if(c!==card)c.style.opacity=.25});
+ card.classList.add('right');$('#mystery').classList.add('shown');
+ say(L[cfg.lang].its(i));celebrate();
+ await wait(3400);if(me!==token)return;
+ nextRound();
+}
 function nextRound(){
- token++;
- const box=$('#cards');box.classList.toggle('feeding',game!=='count');box.removeAttribute('style');dropBouquet();
+ token++;game=nextGame();
+ const box=$('#cards');box.classList.toggle('feeding',game==='feed'||game==='flowers');box.classList.toggle('guess',game==='guess');box.removeAttribute('style');dropBouquet();
  if(game==='feed')return feedRound();
  if(game==='flowers')return flowerRound();
+ if(game==='guess')return guessRound();
  target=pickNumber();
  if(!done[target]||!done[target].length)done[target]=shuffle([0,1,2,3]);
  let v=done[target].pop();
@@ -324,7 +384,7 @@ function layout(){
    a.style.cssText=`width:${size*.9}px;height:${size*.9}px;left:${12+(W-inRow*size)/2+(i%cols)*size+size*.05}px;top:${top+r*size+size*.05}px`;c.appendChild(a)}
  });
 }
-const prompt_=()=>say(game==='flowers'?L[cfg.lang].pickF(target,colour):game==='feed'?L[cfg.lang].give(target):L[cfg.lang].find(target,theme.id));
+const prompt_=()=>say(game==='guess'?L[cfg.lang].who:game==='flowers'?L[cfg.lang].pickF(target,colour):game==='feed'?L[cfg.lang].give(target):L[cfg.lang].find(target,theme.id));
 
 /* ---------- feed the bunny: tap or drag apples into the basket ---------- */
 const APPLE='<svg viewBox="-50 -55 100 110"><use href="#apple" x="-50" y="-55" width="100" height="110"/></svg>';
@@ -388,17 +448,13 @@ function addStar(){if(stars>=10)stars=0;stars++;drawStars();if(stars===10){confe
 function drawStars(){$('#stars').innerHTML=[...Array(10)].map((_,i)=>`<i class="${i<stars?'on':''}">&#9733;</i>`).join('')}
 function confetti(n){for(let i=0;i<n;i++){const c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=['#ff5d73','#ffd54a','#44c96b','#4aa8ff','#b07cff'][i%5];document.body.appendChild(c);c.animate([{transform:'translateY(0) rotate(0)'},{transform:`translateY(110vh) rotate(${720*Math.random()}deg)`}],{duration:1500+Math.random()*1500,delay:Math.random()*400,easing:'ease-in'}).onfinish=()=>c.remove()}}
 
-function start(g){
+function start(){
  if(!ac){if(navigator.audioSession)navigator.audioSession.type='playback'; /* play even with silent mode on */
   ac=new (window.AudioContext||window.webkitAudioContext)();startMusic()}
- ac.resume();game=g;bag=[];$('#start').hidden=true;$('#home').hidden=false;drawStars();nextRound();
+ ac.resume();bag=[];playlist=[];$('#start').hidden=true;$('#home').hidden=false;drawStars();nextRound();
 }
-$('#play').onclick=()=>start('count');
-$('#feed').onclick=()=>start('feed');
-$('#flowers').onclick=()=>start('flowers');
-$('#flowers svg').innerHTML=`<g transform="translate(0 -2) scale(1.15)">${petals(3)}</g>`;
+$('#play').onclick=start;
 $('#home').onclick=()=>{dropBouquet();token++;busy=true;try{voice?.stop()}catch(e){}sayId++;$('#home').hidden=true;$('#start').hidden=false};
-$('#play svg').innerHTML=THEMES[1].art.replace(/^<svg[^>]*>|<\/svg>$/g,'');
 $('#num').onclick=$('#speak').onclick=()=>{if(!busy)prompt_()};
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
 addEventListener('resize',()=>{if(target&&!busy&&game==='count'){const p=innerHeight>innerWidth,n=$('#cards').children.length;$('#cards').style.gridTemplateColumns=p?'1fr':`repeat(${n},1fr)`;$('#cards').style.gridTemplateRows=p?`repeat(${n},1fr)`:'1fr';layout()}});
