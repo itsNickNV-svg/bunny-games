@@ -77,6 +77,69 @@ h1{font-size:clamp(40px,8vmin,80px);color:#fff;text-shadow:0 6px 0 #ff5d73}
 #choices{flex:1;min-height:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:16px}
 #choices .card{padding:12px}
 #choices .card svg{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px)}
+#next{position:fixed;left:72px;bottom:8px;width:56px;height:56px;border:0;border-radius:50%;background:#fff9;z-index:3;display:grid;place-items:center}
+#next[hidden]{display:none}
+#num.multi{display:flex;gap:18px;align-items:center;font-size:clamp(36px,7vmin,70px);padding:4px 22px;min-height:96px}
+#num.multi span{display:flex;align-items:center}
+#num.multi svg{width:1.1em;height:1.1em}
+.apple svg text,.slot svg text{font-family:"Apple Color Emoji","Noto Color Emoji",sans-serif}
+.slot.ghost>svg{opacity:.28}
+.apple .x{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:clamp(34px,7vmin,70px);color:#d5001c;text-shadow:0 0 6px #fff;pointer-events:none}
+#cards.trace{display:flex}
+#pad{width:100%;height:100%;background:#fffdf7;border-radius:44px;box-shadow:0 9px 0 #0002;touch-action:none}
+#guide{fill:none;stroke:#d9c9ee;stroke-width:9;stroke-linejoin:round}
+#ink path{fill:none;stroke:#7b4fe0;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+#dots circle{fill:#8a75ad}#dots circle.on{fill:#44c96b}#dots circle.go{fill:#ff5d73;animation:blink 1s infinite}
+#pad.done #guide{stroke:#8fe0a4}
+@keyframes blink{50%{opacity:.35}}
+#cards.family{display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+#mums{flex:1.5;min-height:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:16px}
+#babies{flex:1;min-height:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:16px}
+.mum svg{position:absolute;left:5%;top:3%;width:90%;height:66%}
+.mum i{position:absolute;right:8%;top:4%;font-style:normal;font-size:clamp(28px,6vmin,60px)}
+.baby{border:0;background:#fff8;border-radius:30px;touch-action:none;position:relative;min-width:0;min-height:0;z-index:2}
+.baby svg{position:absolute;inset:22%;width:56%;height:56%}
+.baby.sel{outline:8px solid #ffd54a}
+.mum .baby{position:absolute;left:25%;bottom:2%;width:50%;height:34%;background:none;animation:pop .5s}
+.mum .baby svg{inset:0;width:100%;height:100%}
+#cards.cook{display:flex;flex-direction:column;gap:16px}
+#counter{flex:1.25;min-height:0;position:relative;display:grid;place-items:center;container-type:size}
+#dish{position:relative;width:100cqmin;height:100cqmin;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 12px #dbe7f0,0 9px 0 #0002;transition:transform .35s;touch-action:none;--p:0;container-type:size}
+#food{position:absolute;inset:0}
+#food span{position:absolute;transform:translate(-50%,-50%);font-size:13cqmin;line-height:1;z-index:2;animation:drop .3s}
+@keyframes drop{from{margin-top:-60px;opacity:0}}
+#dish.mixed::before,#dish.mixed::after{content:"";position:absolute;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
+#dish.pizza.mixed::before{width:calc(42% + 50% * var(--p));height:calc(42% + 50% * var(--p));background:#f3d9a4;box-shadow:inset 0 0 0 10px #e2b873}
+#dish.pizza.worked::after{width:74%;height:74%;background:#e4573d}
+#dish.pizza.cooked::before{background:#e0a44f;box-shadow:inset 0 0 0 12px #a8662a}
+#dish.pizza.cooked::after{background:#f0a23c}
+#dish.burger.mixed::before{width:92%;height:92%;background:#e9a857}
+#dish.burger.mixed::after{width:calc(45% + 32% * var(--p));height:calc(45% + 32% * var(--p));background:#a4553a}
+#dish.burger.cooked::after{background:#6e3421}
+#dish.cereal.mixed::before,#dish.biscuits.mixed::before,#dish.pasta.mixed::before,#dish.soup.mixed::before{width:86%;height:86%}
+#dish.cereal.mixed::before{background:radial-gradient(#f2b134 12%,transparent 13%) 0 0/34px 34px #fff6dc}
+#dish.biscuits.mixed::before{background:radial-gradient(#b9793f 22%,transparent 23%) 0 0/70px 70px #fdfaf2}
+#dish.pasta.mixed::before{background:repeating-radial-gradient(#ffd766 0 6px,#e9b93e 7px 10px)}
+#dish.soup.mixed::before{background:#f59a3c}
+.cursor{position:absolute;left:50%;top:50%;width:42%;transform:translate(-50%,-50%);font-size:18cqmin;text-align:center;pointer-events:none;z-index:3}
+.cursor svg{width:100%}
+#shelf{flex:.75;min-height:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;container-type:size}
+#shelf.many{flex:1;grid-auto-flow:row;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(3,1fr)}
+.ing,#go{border:0;background:#fffdf7;border-radius:22px;box-shadow:0 6px 0 #0002;font-size:min(48cqh,13cqw);min-width:0;min-height:0;line-height:1}
+#shelf.many .ing{font-size:min(19cqh,10cqw)}
+.ing:disabled{opacity:.35}
+#go{grid-column:span 3;background:#44c96b;box-shadow:0 6px 0 #2a8f48;font-size:min(22cqh,12cqw)}
+.tool{background:#fffdf7;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:44cqh}
+.tool svg{height:40cqh;width:80%}
+.tool b{display:block;width:70%;height:18px;border-radius:9px;background:#0001;overflow:hidden}
+.tool u{display:block;height:100%;width:0;background:#44c96b}
+#oven{position:absolute;inset:0;background:#6b7280;border-radius:40px;display:grid;place-items:center;z-index:4}
+#oven[hidden]{display:none}
+#oven div{width:80%;height:70%;border-radius:24px;border:14px solid #374151;background:radial-gradient(#ffd54a,#ff7a18 60%,#7c2d12);animation:heat .6s infinite alternate;display:grid;place-items:center}
+#oven span::after{content:"⏲️";font-size:90px;display:block;animation:no .8s infinite}
+@keyframes heat{to{filter:brightness(1.25)}}
+.yuck{animation:shudder .25s 8}
+@keyframes shudder{25%{transform:translateX(-14px)}75%{transform:translateX(14px)}}
 .confetti{position:fixed;top:-20px;width:14px;height:20px;border-radius:4px;z-index:4;pointer-events:none}
 @media (orientation:portrait){
  #app{grid-template-columns:1fr;grid-template-rows:auto 1fr 30% auto;grid-template-areas:"top" "cards" "girl" "stars"}
@@ -88,6 +151,7 @@ h1{font-size:clamp(40px,8vmin,80px);color:#fff;text-shadow:0 6px 0 #ff5d73}
 <body>
 <svg width="0" height="0" style="position:absolute"><symbol id="apple" viewBox="-50 -55 100 110" overflow="visible"><path d="M0-27C18-46 48-28 44 5 41 36 18 50 0 39-18 50-41 36-44 5-48-28-18-46 0-27z" fill="#e5383b"/><ellipse cx="-22" cy="-8" rx="8" ry="14" fill="#fff6" transform="rotate(30 -22 -8)"/><path d="M0-27q-1-16 8-24" stroke="#6b4423" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M5-42q16-20 34-8-14 20-34 8z" fill="#5cb85c"/></symbol></svg>
 <button id="home" aria-label="Back to games" hidden><svg width="34" height="34" viewBox="0 0 24 24" fill="#567"><path d="M12 3l10 9h-3v9h-5v-6h-4v6H5v-9H2z"/></svg></button>
+<button id="next" aria-label="Next game" hidden><svg width="30" height="30" viewBox="0 0 24 24" fill="#567"><path d="M4 5l9 7-9 7zM13 5l9 7-9 7z"/></svg></button>
 <main id="app">
  <svg id="girl" viewBox="0 0 320 470" aria-label="Girl in a bunny costume eating an apple"></svg>
  <div id="top"><button id="num"></button>
@@ -106,7 +170,7 @@ h1{font-size:clamp(40px,8vmin,80px);color:#fff;text-shadow:0 6px 0 #ff5d73}
  <button id="close">Done</button>
 </div></div>
 
-<script src="voices.js?v=4"></script>
+<script src="voices.js?v=5"></script>
 <script>
 const $=s=>document.querySelector(s);
 const INK='#2b2230';
@@ -144,6 +208,64 @@ L.ro.that=c=>`Aceasta este ${['roșie','galbenă','albastră','roz'][c]}!`;L.ro.
 L.en.who='Who is hiding?';L.en.its=i=>`It's ${['an elephant','a giraffe','a duck','a fish','a turtle','a snail','a rabbit','a cat','a whale','a butterfly','a frog','a penguin'][i]}!`;
 L.bg.who='Кой се крие?';L.bg.its=i=>`Това е ${['слон','жираф','патица','риба','костенурка','охлюв','заек','котка','кит','пеперуда','жаба','пингвин'][i]}!`;
 L.ro.who='Cine se ascunde?';L.ro.its=i=>`Este ${['un elefant','o girafă','o rață','un pește','o broască țestoasă','un melc','un iepure','o pisică','o balenă','un fluture','o broască','un pinguin'][i]}!`;
+/*PHRASES*/
+const T={};
+const FK=['apple','banana','strawberry','orange','pear'],FE=['🍎','🍌','🍓','🍊','🍐'];
+/* ingredient: [icon, English, Bulgarian, Romanian] */
+const ING={flour:['🌾','Flour','Брашно','Făină'],water:['💧','Water','Вода','Apă'],yeast:['🫙','Yeast','Мая','Drojdie'],salt:['🧂','Salt','Сол','Sare'],
+bun:['🍞','Bread','Хляб','Pâine'],meat:['🥩','Meat','Месо','Carne'],flakes:['🥣','Cornflakes','Корнфлейкс','Fulgi de porumb'],milk:['🥛','Milk','Мляко','Lapte'],spaghetti:['🍝','Spaghetti','Спагети','Spaghete'],
+tomato:['🍅','Tomato','Домат','Roșie'],cheese:['🧀','Cheese','Сирене','Brânză'],mushroom:['🍄','Mushroom','Гъба','Ciupercă'],pepper:['🫑','Pepper','Чушка','Ardei'],corn:['🌽','Corn','Царевица','Porumb'],
+olive:['🫒','Olives','Маслини','Măsline'],pineapple:['🍍','Pineapple','Ананас','Ananas'],bacon:['🥓','Ham','Шунка','Șuncă'],sausage:['🌭','Sausage','Наденичка','Cârnăcior'],broccoli:['🥦','Broccoli','Броколи','Broccoli'],
+lettuce:['🥬','Lettuce','Марула','Salată verde'],onion:['🧅','Onion','Лук','Ceapă'],cucumber:['🥒','Cucumber','Краставица','Castravete'],egg:['🍳','Egg','Яйце','Ou'],avocado:['🥑','Avocado','Авокадо','Avocado'],ketchup:['🥫','Ketchup','Кетчуп','Ketchup'],
+strawberry:['🍓','Strawberry','Ягода','Căpșună'],banana:['🍌','Banana','Банан','Banană'],berry:['🫐','Blueberries','Боровинки','Afine'],honey:['🍯','Honey','Мед','Miere'],choc:['🍫','Chocolate','Шоколад','Ciocolată'],
+grape:['🍇','Grapes','Грозде','Struguri'],apple:['🍎','Apple','Ябълка','Măr'],peach:['🍑','Peach','Праскова','Piersică'],kiwi:['🥝','Kiwi','Киви','Kiwi'],cherry:['🍒','Cherries','Череши','Cireșe'],
+biscuit:['🍪','Biscuits','Бисквити','Biscuiți'],donut:['🍩','Donut','Поничка','Gogoașă'],cupcake:['🧁','Cupcake','Кексче','Brioșă'],icecream:['🍨','Ice cream','Сладолед','Înghețată'],waffle:['🧇','Waffle','Гофрета','Vafă'],
+basil:['🌿','Basil','Босилек','Busuioc'],meatball:['🧆','Meatball','Кюфте','Chiftea'],shrimp:['🍤','Shrimp','Скарида','Crevete'],garlic:['🧄','Garlic','Чесън','Usturoi'],carrot:['🥕','Carrot','Морков','Morcov'],potato:['🥔','Potato','Картоф','Cartof'],chicken:['🍗','Chicken','Пиле','Pui'],beans:['🫘','Beans','Боб','Fasole'],
+mud:['🟤','Mud','Кал','Noroi'],fish:['🐟','Fish','Риба','Pește'],snail:['🐌','Snail','Охлюв','Melc'],worm:['🪱','Worm','Червей','Vierme'],sock:['🧦','Sock','Чорап','Șosetă']};
+const BAD=['mud','fish','snail','worm','sock'];
+const RECIPES=[
+ {id:'pizza',base:['flour','water','yeast','salt'],tool:'roll',oven:1,top:'tomato cheese mushroom pepper corn olive pineapple bacon sausage broccoli'},
+ {id:'burger',base:['bun','meat','salt'],tool:'press',oven:1,top:'lettuce tomato cheese onion cucumber bacon egg avocado ketchup mushroom'},
+ {id:'cereal',base:['flakes','milk'],tool:'stir',top:'strawberry banana berry honey choc grape apple peach kiwi cherry'},
+ {id:'biscuits',base:['milk','biscuit'],tool:'stir',top:'choc strawberry banana honey donut cupcake cherry icecream waffle berry'},
+ {id:'pasta',base:['water','salt','spaghetti'],tool:'stir',oven:1,top:'tomato cheese mushroom broccoli basil meatball shrimp pepper olive garlic'},
+ {id:'soup',base:['water','salt'],tool:'stir',oven:1,top:'carrot potato onion pepper broccoli mushroom corn chicken tomato beans'}];
+const SHAPES=['circle','square','triangle','star','heart'];
+{
+ const N={en:'one two three four five'.split(' '),
+  bg:[['едно','две'],['една','две'],['един','два']],ro:'o două trei patru cinci'.split(' ')};
+ const fruitBG=[['ябълка','ябълки',1],['банан','банана',2],['ягода','ягоди',1],['портокал','портокала',2],['круша','круши',1]];
+ const fruitRO=[['un măr','mere'],['o banană','banane'],['o căpșună','căpșuni'],['o portocală','portocale'],['o pară','pere']];
+ const five=f=>[1,2,3,4,5].map(f);
+ T.en={pick:'Pick',give:'Can I have',and:'and',no:'No, that is not right!',enough:'We have enough of those!',
+  flowers:['red','yellow','blue','pink'].map(c=>five(n=>`${N.en[n-1]} ${c} flower${n>1?'s':''}`)),
+  fruit:[['apple','apples'],['banana','bananas'],['strawberry','strawberries'],['orange','oranges'],['pear','pears']].map(w=>five(n=>`${N.en[n-1]} ${w[n>1?1:0]}`)),
+  meal:{pizza:"Let's make a pizza!",burger:"Let's make a burger!",cereal:"Let's make cornflakes with milk!",biscuits:"Let's make milk and biscuits!",pasta:"Let's make pasta!",soup:"Let's make soup!"},
+  roll:'Roll the dough!',press:'Press it flat!',stir:'Now stir it!',top:'Choose what you like, then press the big button!',cook:'It is cooking!',ready:"It is ready! Let's eat!",
+  bad:['Yuck! Mud!','Eww! A fish!','Oh no! A snail!','Yuck! A worm!','Eww! A smelly sock!'],
+  shape:['circle','square','triangle','star','heart'].map(s=>`Draw a ${s} with Elina!`),
+  family:'Take the babies to their mummy!',
+  found:'elephant giraffe duck fish turtle snail rabbit cat whale butterfly frog penguin'.split(' ').map(a=>`The baby ${a} found mummy!`)};
+ T.bg={pick:'Откъсни',give:'Дай ми',and:'и',no:'Не, това не е вярно!',enough:'От тези имаме достатъчно!',
+  flowers:[['червено','червени'],['жълто','жълти'],['синьо','сини'],['розово','розови']].map(c=>five(n=>n===1?`едно ${c[0]} цвете`:`${n===2?'две':L.bg.nums[n-1]} ${c[1]} цветя`)),
+  fruit:fruitBG.map(([one,many,g])=>five(n=>n<3?`${N.bg[g][n-1]} ${n>1?many:one}`:`${L.bg.nums[n-1]} ${many}`)),
+  meal:{pizza:'Да направим пица!',burger:'Да направим бургер!',cereal:'Да направим корнфлейкс с мляко!',biscuits:'Да направим мляко с бисквити!',pasta:'Да направим паста!',soup:'Да направим супа!'},
+  roll:'Разточи тестото!',press:'Натисни, за да стане плоско!',stir:'Сега разбъркай!',top:'Избери какво искаш и натисни големия бутон!',cook:'Готви се!',ready:'Готово е! Хайде да ядем!',
+  bad:['Пфу! Кал!','Уф! Риба!','О, не! Охлюв!','Пфу! Червей!','Уф! Миризлив чорап!'],
+  shape:['кръг','квадрат','триъгълник','звезда','сърце'].map(s=>`Нарисувай ${s} с Елина!`),
+  family:'Заведи бебетата при мама!',
+  found:'Слончето Жирафчето Патето Рибката Костенурчето Охлювчето Зайчето Котето Китчето Пеперудката Жабчето Пингвинчето'.split(' ').map(a=>`${a} намери мама!`)};
+ T.ro={pick:'Culege',give:'Dă-mi',and:'și',no:'Nu, nu e corect!',enough:'Avem destule de acestea!',
+  flowers:[['roșie','roșii'],['galbenă','galbene'],['albastră','albastre'],['roz','roz']].map(c=>five(n=>n===1?`o floare ${c[0]}`:`${N.ro[n-1]} flori ${c[1]}`)),
+  fruit:fruitRO.map(([one,many])=>five(n=>n===1?one:`${N.ro[n-1]} ${many}`)),
+  meal:{pizza:'Hai să facem pizza!',burger:'Hai să facem un burger!',cereal:'Hai să facem cereale cu lapte!',biscuits:'Hai să facem lapte cu biscuiți!',pasta:'Hai să facem paste!',soup:'Hai să facem supă!'},
+  roll:'Întinde aluatul!',press:'Apasă să fie plat!',stir:'Acum amestecă!',top:'Alege ce vrei, apoi apasă butonul mare!',cook:'Se gătește!',ready:'E gata! Hai să mâncăm!',
+  bad:['Bleah! Noroi!','Îh! Un pește!','Vai! Un melc!','Bleah! Un vierme!','Îh! O șosetă urât mirositoare!'],
+  shape:['un cerc','un pătrat','un triunghi','o stea','o inimă'].map(s=>`Desenează ${s} cu Elina!`),
+  family:'Du puii la mama lor!',
+  found:['elefant','girafă','rață','pește','broască țestoasă','melc','iepure','pisică','balenă','fluture','broască','pinguin'].map(a=>`Puiul de ${a} și-a găsit mama!`)};
+}
+/*END*/
 let cfg={lang:'en',max:10,choices:3,music:1};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('bunny')||'{}'))}catch(e){}
 
@@ -151,15 +273,20 @@ try{Object.assign(cfg,JSON.parse(localStorage.getItem('bunny')||'{}'))}catch(e){
 let ac;
 function tone(f,t=0,d=.18,type='sine'){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.18,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}
 /* recorded woman's voice (voices.js), so it sounds the same on every device */
-const clips={};let voice,sayId=0;
+const clips={};let sayId=0;
+let playing=[];
+function hush(){sayId++;playing.forEach(v=>{try{v.stop()}catch(e){}});playing=[]}
 async function say(text){
- if(!ac)return;const id=++sayId,lang=cfg.lang,data=window.VOICES?.[lang]?.[text];
- try{voice?.stop()}catch(e){}
- if(!data){console.warn('no voice clip',lang,text);return}
- const key=lang+text;
- clips[key]||=ac.decodeAudioData(Uint8Array.from(atob(data),c=>c.charCodeAt(0)).buffer);
- const buf=await clips[key];if(id!==sayId)return;
- voice=ac.createBufferSource();voice.buffer=buf;voice.connect(ac.destination);voice.start();duck(buf.duration*1000+300);
+ if(!ac)return;hush();const id=sayId,lang=cfg.lang;
+ const bufs=await Promise.all([].concat(text).filter(Boolean).map(t=>{
+  const data=window.VOICES?.[lang]?.[t];
+  if(!data){console.warn('no voice clip',lang,t);return null}
+  return clips[lang+t]||=ac.decodeAudioData(Uint8Array.from(atob(data),c=>c.charCodeAt(0)).buffer);
+ }));
+ if(id!==sayId)return;
+ let when=ac.currentTime+.02;
+ bufs.filter(Boolean).forEach(buf=>{const v=ac.createBufferSource();v.buffer=buf;v.connect(ac.destination);v.start(when);when+=buf.duration-.22;playing.push(v)});
+ duck((when-ac.currentTime)*1000+500);
 }
 
 /* ---------- lofi background music, generated live ---------- */
@@ -279,50 +406,8 @@ const petals=c=>[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-23" rx="17" ry="
 const flower=c=>`<svg viewBox="-50 -55 100 110"><path d="M0 0Q-6 30 0 52" stroke="#2f8f43" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-2 34q-26-2-30-18 24-4 30 18z" fill="#3fae55"/><g transform="translate(0 -8)">${petals(c)}</g></svg>`;
 let colour=0;
 function dropBouquet(){$('#hold').classList.remove('bouq');$('#bq')?.remove()}
-function flowerRound(){
- target=pickNumber();fed=0;
- colour=shuffle([0,1,2,3].filter(c=>c!==colour))[0];const others=shuffle([0,1,2,3].filter(c=>c!==colour)); /* new colour each round */
- document.body.style.background='#e6f6d8';$('#num').innerHTML=target+flower(colour);
- const box=$('#cards');box.innerHTML='<div id="garden"></div><div id="basket"></div>';
- $('#basket').style.gridTemplateColumns=`repeat(${target},1fr)`;
- $('#basket').innerHTML='<span class="slot"></span>'.repeat(target);
- /* 18 flowers: a few spare of the wanted colour, the rest split between the others */
- const total=innerHeight>innerWidth?20:18,want=Math.min(10,target+3);
- const list=shuffle([...Array(total)].map((_,i)=>i<want?colour:others[i%3]));
- list.forEach(c=>{const f=document.createElement('button');f.className='apple';f.dataset.c=c;f.setAttribute('aria-label','flower');f.innerHTML=flower(c);draggable(f,pickFlower);$('#garden').appendChild(f)});
- busy=false;prompt_();
-}
-async function pickFlower(f,from){
- if(f.style.visibility==='hidden'||fed>=target)return;
- const c=+f.dataset.c;
- if(c!==colour){f.classList.remove('no');void f.offsetWidth;f.classList.add('no');tone(220,0,.25,'triangle');say(L[cfg.lang].that(c));return}
- const me=token,n=++fed;
- if(n===target)busy=true;
- fly(f,from,flower(c),n);
- if(n<target)return;
- await wait(1300);if(me!==token)return;
- $('#hold').insertAdjacentHTML('afterbegin',`<g id="bq">${[[-30,-30,-18],[30,-30,18],[0,-48,0]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(.68)"><path d="M0 0L${-x} ${30-y}" stroke="#2f8f43" stroke-width="9"/>${petals(colour)}</g>`).join('')}<path d="M-36-10L36-10 9 48-9 48z" fill="#fff3d6" stroke="#e0b96a" stroke-width="4"/></g>`);
- $('#hold').classList.add('bouq');
- say(L[cfg.lang].bouq);celebrate();
- await wait(4200);if(me!==token)return;
- nextRound();
-}
-/* move an item into the next free basket slot, then count it aloud */
-function fly(item,from,art,n){
- const slot=$('#basket').children[n-1];
- item.style.visibility='hidden';
- slot.innerHTML=art+`<b>${n}</b>`;
- const to=slot.getBoundingClientRect();
- slot.firstChild.animate([{transform:`translate(${from.x+from.width/2-to.x-to.width/2}px,${from.y+from.height/2-to.y-to.height/2}px)`},{transform:'none'}],{duration:350,easing:'ease-in'});
- tone(440*Math.pow(2,(n-1)/12));say(L[cfg.lang].nums[n-1]);
-}
-function celebrate(){
- [523,659,784,1047].forEach((f,i)=>tone(f,i*.12,.3));
- const b=$('#body');b.classList.add('jump');setTimeout(()=>b.classList.remove('jump'),1900);
- confetti(40);addStar();
-}
 /* all four games, shuffled; each plays once before any repeats, never twice in a row */
-const GAMES=['count','guess','feed','flowers'];
+const GAMES=['count','guess','feed','flowers','shapes','family','cook'];
 let playlist=[],animals=[],answer=0;
 function nextGame(){
  if(!playlist.length){playlist=shuffle([...GAMES]);if(playlist[playlist.length-1]===game)playlist.reverse()}
@@ -351,12 +436,221 @@ async function guess(card,i){
  await wait(3400);if(me!==token)return;
  nextRound();
 }
+/* ---------- collecting games: mixed flowers and mixed fruit ---------- */
+const APPLE_CSS=(e)=>`<svg viewBox="0 0 100 100"><text x="50" y="54" font-size="78" text-anchor="middle" dominant-baseline="middle">${e}</text></svg>`;
+let want=[],got=[];
+const rnd=n=>Math.random()*n|0;
+const art=k=>game==='flowers'?flower(k):APPLE_CSS(FE[k]);
+function collectRound(){
+ const kinds=game==='flowers'?4:5,r=Math.random(),many=r<.2?1:r<.7?2:3,per=cfg.max<=3?2:cfg.max<=5?3:4;
+ const all=shuffle([...Array(kinds).keys()]);
+ want=all.slice(0,many).map(k=>({k,n:1+rnd(per)}));got=want.map(()=>0);
+ document.body.style.background=game==='flowers'?'#e6f6d8':'#cdeeff';
+ $('#num').classList.toggle('multi',true);
+ $('#num').innerHTML=want.map(w=>`<span>${w.n}${art(w.k)}</span>`).join('');
+ const box=$('#cards');box.innerHTML='<div id="garden"></div><div id="basket"></div>';
+ const slots=want.flatMap(w=>Array(w.n).fill(w.k));
+ $('#basket').style.gridTemplateColumns=`repeat(${Math.min(slots.length,6)},1fr)`;
+ $('#basket').style.gridTemplateRows=`repeat(${Math.ceil(slots.length/6)},1fr)`;
+ $('#basket').innerHTML=slots.map(k=>`<span class="slot ghost" data-k="${k}">${art(k)}</span>`).join('');
+ const total=innerHeight>innerWidth?20:18;
+ let list=want.flatMap(w=>Array(w.n+2).fill(w.k));
+ const others=all.slice(many);
+ for(let i=0;list.length<total;i++)list.push(others.length?others[i%others.length]:all[i%kinds]);
+ shuffle(list).forEach(k=>{const b=document.createElement('button');b.className='apple';b.dataset.c=k;b.setAttribute('aria-label',game==='flowers'?'flower':FK[k]);b.innerHTML=art(k);
+  draggable(b,(el,from,e,tap)=>{if(tap||e.clientY>$('#basket').getBoundingClientRect().top-30)collect(el,from)});$('#garden').appendChild(b)});
+ busy=false;prompt_();
+}
+const unit=w=>T[cfg.lang][game==='flowers'?'flowers':'fruit'][w.k][w.n-1];
+function request(){
+ const t=T[cfg.lang],u=want.map(unit);
+ if(u.length>1)u.splice(u.length-1,0,t.and);
+ return [game==='flowers'?t.pick:t.give,...u];
+}
+function nope(el,lines){
+ el.classList.remove('no');void el.offsetWidth;el.classList.add('no');
+ el.insertAdjacentHTML('beforeend','<i class="x">✖</i>');setTimeout(()=>el.querySelector('.x')?.remove(),900);
+ tone(220,0,.25,'triangle');say(lines);
+}
+async function collect(el,from){
+ if(el.style.visibility==='hidden')return;
+ const k=+el.dataset.c,i=want.findIndex(w=>w.k===k),t=T[cfg.lang];
+ if(i<0)return nope(el,game==='flowers'?[t.no,L[cfg.lang].that(k)]:[t.no]);
+ if(got[i]>=want[i].n)return nope(el,[t.no,t.enough]);
+ const me=token,n=++got[i],slot=$(`#basket .ghost[data-k="${k}"]`);
+ const done_=want.every((w,j)=>got[j]===w.n);if(done_)busy=true;
+ el.style.visibility='hidden';
+ slot.classList.remove('ghost');slot.insertAdjacentHTML('beforeend',`<b>${n}</b>`);
+ const to=slot.getBoundingClientRect();
+ slot.firstElementChild.animate([{transform:`translate(${from.x+from.width/2-to.x-to.width/2}px,${from.y+from.height/2-to.y-to.height/2}px)`},{transform:'none'}],{duration:350,easing:'ease-in'});
+ tone(440*Math.pow(2,(n-1)/12));say(L[cfg.lang].nums[n-1]);
+ if(!done_)return;
+ await wait(1300);if(me!==token)return;
+ if(game==='flowers'){
+  const c=i=>want[i%want.length].k;
+  $('#hold').insertAdjacentHTML('afterbegin',`<g id="bq">${[[-30,-30,-18],[30,-30,18],[0,-48,0]].map(([x,y,r],i)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(.68)"><path d="M0 0L${-x} ${30-y}" stroke="#2f8f43" stroke-width="9"/>${petals(c(i))}</g>`).join('')}<path d="M-36-10L36-10 9 48-9 48z" fill="#fff3d6" stroke="#e0b96a" stroke-width="4"/></g>`);
+  $('#hold').classList.add('bouq');say(L[cfg.lang].bouq);
+ }else{say(L[cfg.lang].yum);eat()}
+ celebrate();
+ await wait(4200);if(me===token)nextRound();
+}
+function celebrate(){
+ [523,659,784,1047].forEach((f,i)=>tone(f,i*.12,.3));
+ const b=$('#body');b.classList.add('jump');setTimeout(()=>b.classList.remove('jump'),1900);
+ confetti(40);addStar();
+}
+
+/* ---------- trace the shape ---------- */
+const PATHS=['M50 8a42 42 0 1 1-.1 0z','M14 14H86V86H14Z','M50 10L90 84H10Z','M50 6L61 37 94 38 68 58 77 90 50 71 23 90 32 58 6 38 39 37Z','M50 88C20 66 6 48 8 31 11 9 40 6 50 28 60 6 89 9 92 31 94 48 80 66 50 88Z'];
+let shapes=[],shape=0;
+function shapeRound(){
+ if(!shapes.length)shapes=shuffle([...SHAPES.keys()]);shape=shapes.pop();
+ document.body.style.background='#f3e5ff';$('#num').textContent='✏️';
+ const box=$('#cards');box.innerHTML=`<svg id="pad" viewBox="-8 -8 116 116"><path id="guide" d="${PATHS[shape]}"/><g id="ink"></g><g id="dots"></g></svg>`;
+ const pad=$('#pad'),g=$('#guide'),len=g.getTotalLength();
+ const pts=[...Array(70)].map((_,i)=>{const p=g.getPointAtLength(len*i/70);return{x:p.x,y:p.y,hit:false}});
+ $('#dots').innerHTML=pts.map((p,i)=>`<circle cx="${p.x}" cy="${p.y}" r="${i?1.3:4}" class="${i?'':'go'}"/>`).join('');
+ let id=null,line,prev,d;
+ const at=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(pad.getScreenCTM().inverse());return{x:p.x,y:p.y}};
+ const mark_=p=>pts.forEach((q,i)=>{if(!q.hit&&Math.hypot(q.x-p.x,q.y-p.y)<7){q.hit=true;$('#dots').children[i].classList.add('on')}});
+ pad.onpointerdown=e=>{if(busy||id!==null)return;id=e.pointerId;pad.setPointerCapture(id);prev=at(e);d=`M${prev.x} ${prev.y}`;line=document.createElementNS('http://www.w3.org/2000/svg','path');$('#ink').appendChild(line);mark_(prev)};
+ pad.onpointermove=async e=>{
+  if(e.pointerId!==id||busy)return;
+  const p=at(e),steps=Math.ceil(Math.hypot(p.x-prev.x,p.y-prev.y)/3)||1;
+  for(let i=1;i<=steps;i++)mark_({x:prev.x+(p.x-prev.x)*i/steps,y:prev.y+(p.y-prev.y)*i/steps});
+  prev=p;d+=` L${p.x} ${p.y}`;line.setAttribute('d',d);
+  if(pts.filter(q=>q.hit).length<pts.length*.88)return;
+  busy=true;const me=token;pad.classList.add('done');
+  const y=L[cfg.lang].yes;say(y[rnd(y.length)]);celebrate();
+  await wait(3000);if(me===token)nextRound();
+ };
+ pad.onpointerup=pad.onpointercancel=e=>{if(e.pointerId===id)id=null};
+ busy=false;prompt_();
+}
+
+/* ---------- take the babies to mummy ---------- */
+let chosen=null,left=0;
+function familyRound(){
+ const ids=shuffle([...ZOO.keys()]).slice(0,cfg.choices);left=ids.length;chosen=null;
+ document.body.style.background='#ffe0ec';$('#num').textContent='❤️';
+ const box=$('#cards');box.innerHTML='<div id="mums"></div><div id="babies"></div>';
+ ids.forEach(i=>{const m=document.createElement('button');m.className='card mum';m.dataset.a=i;m.setAttribute('aria-label','mum');m.innerHTML=ZOO[i]+'<i>🎀</i>';m.onclick=()=>{if(chosen&&!busy)join(chosen,m)};$('#mums').appendChild(m)});
+ let order=shuffle([...ids]);if(order.every((v,j)=>v===ids[j]))order.push(order.shift());
+ order.forEach(i=>{const b=document.createElement('button');b.className='baby';b.dataset.a=i;b.setAttribute('aria-label','baby');b.innerHTML=ZOO[i];
+  draggable(b,(el,from,e,tap)=>{
+   if(tap){chosen?.classList.remove('sel');chosen=el;el.classList.add('sel');tone(660);return}
+   const m=[...document.querySelectorAll('.mum')].find(m=>{const r=m.getBoundingClientRect();return e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom});
+   if(m)join(el,m);
+  });$('#babies').appendChild(b)});
+ busy=false;prompt_();
+}
+async function join(b,m){
+ if(b.parentNode!==$('#babies'))return;
+ chosen=null;b.classList.remove('sel');
+ if(b.dataset.a!==m.dataset.a)return nope(b,[T[cfg.lang].no]);
+ const me=token;m.appendChild(b);b.onpointerdown=null;b.classList.add('home_');
+ say(T[cfg.lang].found[+b.dataset.a]);tone(880,0,.3);
+ if(--left)return;
+ busy=true;await wait(2200);if(me!==token)return;
+ celebrate();await wait(2600);if(me===token)nextRound();
+}
+
+/* ---------- Elina's kitchen ---------- */
+const PIN='<svg viewBox="0 0 120 40"><rect x="0" y="14" width="24" height="12" rx="6" fill="#a8662a"/><rect x="96" y="14" width="24" height="12" rx="6" fill="#a8662a"/><rect x="18" y="5" width="84" height="30" rx="12" fill="#e0a86a" stroke="#a8662a" stroke-width="3"/></svg>';
+let recipes=[],R_,step_='',added=0,bads=[];
+function cookRound(){
+ if(!recipes.length)recipes=shuffle([...RECIPES]);R_=recipes.pop();added=0;bads=[];step_='mix';
+ document.body.style.background='#ffe6c7';$('#num').textContent={pizza:'🍕',burger:'🍔',cereal:'🥣',biscuits:'🍪',pasta:'🍝',soup:'🍲'}[R_.id];
+ const box=$('#cards');box.innerHTML='<div id="counter"><div id="dish" class="'+R_.id+'"><div id="food"></div></div><div id="oven" hidden><div><span></span></div></div></div><div id="shelf"></div>';
+ R_.base.forEach(k=>shelfButton(k,async b=>{
+  if(b.disabled)return;b.disabled=true;drop(k,false);say(ING[k][ cfg.lang==='bg'?2:cfg.lang==='ro'?3:1]);
+  if(![...$('#shelf').children].every(x=>x.disabled))return;
+  const me=token;await wait(1100);if(me===token)workStep();
+ }));
+ busy=false;say([T[cfg.lang].meal[R_.id]]);
+}
+function shelfButton(k,fn){const b=document.createElement('button');b.className='ing';b.textContent=ING[k][0];b.dataset.k=k;b.setAttribute('aria-label',ING[k][1]);b.onclick=()=>fn(b);$('#shelf').appendChild(b)}
+function drop(k,removable){
+ const s=document.createElement('span');s.textContent=ING[k][0];s.dataset.k=k;
+ const a=Math.random()*6.28,r=Math.sqrt(Math.random())*30;
+ s.style.left=50+r*Math.cos(a)+'%';s.style.top=50+r*Math.sin(a)+'%';
+ if(removable){s.className='topping';s.onclick=()=>{if(step_!=='top')return;s.remove();added--;const i=bads.indexOf(k);if(i>=0)bads.splice(i,1);tone(300)}}
+ $('#food').appendChild(s);tone(500+rnd(200));
+}
+/* roll, press or stir: keep moving a finger over the dish */
+function workStep(){
+ step_='work';const dish=$('#dish'),kind=R_.tool;
+ $('#shelf').innerHTML=`<div class="tool">${kind==='roll'?PIN:kind==='press'?'✋':'🥄'}<b><u></u></b></div>`;
+ $('#food').innerHTML='';dish.classList.add('mixed');
+ const tool=document.createElement('div');tool.className='cursor';tool.innerHTML=kind==='roll'?PIN:kind==='press'?'✋':'🥄';dish.appendChild(tool);
+ say(T[cfg.lang][kind]);
+ let id=null,px,py,sum=0;
+ dish.onpointerdown=e=>{id=e.pointerId;dish.setPointerCapture(id);px=e.clientX;py=e.clientY};
+ dish.onpointerup=dish.onpointercancel=()=>id=null;
+ dish.onpointermove=e=>{
+  if(e.pointerId!==id||step_!=='work')return;
+  const r=dish.getBoundingClientRect();tool.style.left=e.clientX-r.left+'px';tool.style.top=e.clientY-r.top+'px';
+  sum+=Math.hypot(e.clientX-px,e.clientY-py);px=e.clientX;py=e.clientY;
+  const p=Math.min(1,sum/(r.width*5));dish.style.setProperty('--p',p);$('.tool u').style.width=p*100+'%';
+  if(p===1){dish.onpointermove=null;tool.remove();tone(880,0,.3);toppingStep()}
+ };
+}
+function toppingStep(){
+ step_='top';$('#dish').classList.add('worked');
+ const shelf=$('#shelf');shelf.innerHTML='';shelf.className='many';
+ shuffle([...R_.top.split(' '),...BAD]).forEach(k=>shelfButton(k,()=>{
+  if(step_!=='top'||added>=20)return;added++;if(BAD.includes(k))bads.push(k);
+  drop(k,true);say(ING[k][cfg.lang==='bg'?2:cfg.lang==='ro'?3:1]);
+ }));
+ const go=document.createElement('button');go.id='go';go.textContent=R_.oven?'🔥':'✅';go.setAttribute('aria-label','Cook');go.onclick=cookAndEat;shelf.appendChild(go);
+ say(T[cfg.lang].top);
+}
+async function cookAndEat(){
+ if(step_!=='top')return;step_='cook';busy=true;const me=token,t=T[cfg.lang];
+ document.querySelectorAll('#shelf button').forEach(b=>b.disabled=true);
+ if(R_.oven){
+  $('#oven').hidden=false;say(t.cook);
+  for(let i=0;i<4;i++){tone(200,i*.8,.1,'square')}
+  await wait(3600);if(me!==token)return;
+  $('#oven').hidden=true;tone(1320,0,.6);
+ }
+ $('#dish').classList.add('cooked');say(t.ready);
+ await wait(2400);if(me!==token)return;
+ $('#hold').classList.add('bouq'); /* hands free while she eats this */
+ for(let i=1;i<=4;i++){
+  $('#dish').style.transform=`scale(${1-i*.25})`;
+  $('#mouth').setAttribute('d','M136 250q14-6 28 0q-2 24-14 24t-14-24z');$('#mouth').setAttribute('fill','#8b3a3a');tone(170,0,.08,'square');tone(120,.09,.08,'square');
+  await wait(450);if(me!==token)return;
+  $('#mouth').setAttribute('d','M135 254q15 4 30 0');$('#mouth').setAttribute('fill','none');
+  await wait(350);if(me!==token)return;
+ }
+ if(bads.length){
+  const k=bads[rnd(bads.length)],i=BAD.indexOf(k);
+  $('#body rect[x="64"]').setAttribute('fill','#b9e08a');$('#girl').classList.add('yuck');
+  $('#mouth').setAttribute('d','M132 262q9-14 18 0t18 0');
+  $('#body').insertAdjacentHTML('beforeend','<g id="yk"><path d="M142 262q8 30 18 0z" fill="#ff7b95"/><text x="232" y="120" font-size="54">🤢</text><text x="30" y="120" font-size="46">'+ING[k][0]+'</text></g>');
+  tone(300,0,.5,'sawtooth');tone(200,.25,.6,'sawtooth');say(t.bad[i]);addStar();
+  await wait(3800);
+ }else{$('#mouth').setAttribute('d','M133 252q17 17 34 0');say(L[cfg.lang].yum);celebrate();await wait(3800)}
+ if(me===token)nextRound();
+}
+/* put Elina and the board back to normal between games */
+function tidy(){
+ dropBouquet();$('#girl').classList.remove('yuck');$('#yk')?.remove();
+ $('#body rect[x="64"]').setAttribute('fill','#ffd9bf');
+ $('#mouth').setAttribute('d','M133 252q17 17 34 0');$('#mouth').setAttribute('fill','none');
+ $('#num').classList.remove('multi');
+ const box=$('#cards');box.removeAttribute('style');box.className='';
+}
 function nextRound(){
  token++;game=nextGame();
- const box=$('#cards');box.classList.toggle('feeding',game==='feed'||game==='flowers');box.classList.toggle('guess',game==='guess');box.removeAttribute('style');dropBouquet();
- if(game==='feed')return feedRound();
- if(game==='flowers')return flowerRound();
+ tidy();const box=$('#cards');
+ if(game!=='count')box.className={feed:'feeding',flowers:'feeding',guess:'guess',shapes:'trace',family:'family',cook:'cook'}[game];
+ if(game==='feed'||game==='flowers')return collectRound();
  if(game==='guess')return guessRound();
+ if(game==='shapes')return shapeRound();
+ if(game==='family')return familyRound();
+ if(game==='cook')return cookRound();
  target=pickNumber();
  if(!done[target]||!done[target].length)done[target]=shuffle([0,1,2,3]);
  let v=done[target].pop();
@@ -384,19 +678,14 @@ function layout(){
    a.style.cssText=`width:${size*.9}px;height:${size*.9}px;left:${12+(W-inRow*size)/2+(i%cols)*size+size*.05}px;top:${top+r*size+size*.05}px`;c.appendChild(a)}
  });
 }
-const prompt_=()=>say(game==='guess'?L[cfg.lang].who:game==='flowers'?L[cfg.lang].pickF(target,colour):game==='feed'?L[cfg.lang].give(target):L[cfg.lang].find(target,theme.id));
+const prompt_=()=>{
+ const t=T[cfg.lang],l=L[cfg.lang];
+ if(game==='guess')say(l.who);else if(game==='flowers'||game==='feed')say(request());
+ else if(game==='shapes')say(t.shape[shape]);else if(game==='family')say(t.family);
+ else if(game==='cook')say(step_==='mix'?t.meal[R_.id]:step_==='work'?t[R_.tool]:t.top);
+ else say(l.find(target,theme.id));
+};
 
-/* ---------- feed the bunny: tap or drag apples into the basket ---------- */
-const APPLE='<svg viewBox="-50 -55 100 110"><use href="#apple" x="-50" y="-55" width="100" height="110"/></svg>';
-function feedRound(){
- target=pickNumber();fed=0;
- document.body.style.background='#cdeeff';$('#num').textContent=target;
- const box=$('#cards');box.innerHTML='<div id="tree"></div><div id="basket"></div>';
- $('#basket').style.gridTemplateColumns=`repeat(${target},1fr)`;
- $('#basket').innerHTML='<span class="slot"></span>'.repeat(target);
- for(let i=0;i<10;i++){const a=document.createElement('button');a.className='apple';a.setAttribute('aria-label','apple');a.innerHTML=APPLE;draggable(a,give);$('#tree').appendChild(a)}
- busy=false;prompt_();
-}
 function draggable(a,act){
  let id=null,x0,y0;
  const reset=()=>{id=null;a.style.transform='';a.style.zIndex=''};
@@ -405,22 +694,10 @@ function draggable(a,act){
  a.onpointercancel=reset;
  a.onpointerup=e=>{
   if(e.pointerId!==id)return;
-  const tap=Math.hypot(e.clientX-x0,e.clientY-y0)<25,inBasket=e.clientY>$('#basket').getBoundingClientRect().top-30;
-  const from=a.getBoundingClientRect();reset();
-  if(!busy&&(tap||inBasket))act(a,from);
+  const tap=Math.hypot(e.clientX-x0,e.clientY-y0)<25,from=a.getBoundingClientRect();reset();
+  if(!busy)act(a,from,e,tap);
  };
- a.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!busy)act(a,a.getBoundingClientRect())};
-}
-async function give(a,from){
- if(a.style.visibility==='hidden'||fed>=target)return;
- const me=token,n=++fed;
- if(n===target)busy=true;
- fly(a,from,APPLE,n);
- if(n<target)return;
- await wait(1300);if(me!==token)return;
- say(L[cfg.lang].yum);eat();celebrate();
- await wait(3600);if(me!==token)return;
- nextRound();
+ a.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!busy)act(a,a.getBoundingClientRect(),e,true)};
 }
 async function pick(card,n){
  if(busy||card.classList.contains('wrong'))return;
@@ -451,10 +728,11 @@ function confetti(n){for(let i=0;i<n;i++){const c=document.createElement('div');
 function start(){
  if(!ac){if(navigator.audioSession)navigator.audioSession.type='playback'; /* play even with silent mode on */
   ac=new (window.AudioContext||window.webkitAudioContext)();startMusic()}
- ac.resume();bag=[];playlist=[];$('#start').hidden=true;$('#home').hidden=false;drawStars();nextRound();
+ ac.resume();bag=[];playlist=[];$('#start').hidden=true;$('#home').hidden=$('#next').hidden=false;drawStars();nextRound();
 }
 $('#play').onclick=start;
-$('#home').onclick=()=>{dropBouquet();token++;busy=true;try{voice?.stop()}catch(e){}sayId++;$('#home').hidden=true;$('#start').hidden=false};
+$('#home').onclick=()=>{dropBouquet();token++;busy=true;hush();tidy();$('#home').hidden=$('#next').hidden=true;$('#start').hidden=false};
+$('#next').onclick=()=>{hush();nextRound()};
 $('#num').onclick=$('#speak').onclick=()=>{if(!busy)prompt_()};
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
 addEventListener('resize',()=>{if(target&&!busy&&game==='count'){const p=innerHeight>innerWidth,n=$('#cards').children.length;$('#cards').style.gridTemplateColumns=p?'1fr':`repeat(${n},1fr)`;$('#cards').style.gridTemplateRows=p?`repeat(${n},1fr)`:'1fr';layout()}});
@@ -466,7 +744,7 @@ const letGo=()=>{clearTimeout(hold);gear.classList.remove('holding')};
 gear.onpointerdown=e=>{gear.setPointerCapture(e.pointerId);gear.classList.add('holding');hold=setTimeout(()=>{letGo();mark();$('#panel').hidden=false},1000)};
 gear.onpointerup=gear.onpointercancel=letGo;
 gear.oncontextmenu=e=>e.preventDefault();
-function mark(){document.querySelectorAll('.row').forEach(r=>[...r.children].forEach(b=>b.classList.toggle('on',String(cfg[r.dataset.k])===b.dataset.v)))}
+function mark(){$('h1').textContent={en:"Elina's Games",bg:'Игрите на Елина',ro:'Jocurile Elinei'}[cfg.lang];document.querySelectorAll('.row').forEach(r=>[...r.children].forEach(b=>b.classList.toggle('on',String(cfg[r.dataset.k])===b.dataset.v)))}
 document.querySelectorAll('.row button').forEach(b=>b.onclick=()=>{const k=b.parentNode.dataset.k;cfg[k]=k==='lang'?b.dataset.v:+b.dataset.v;mark();save()});
 function save(){try{localStorage.setItem('bunny',JSON.stringify(cfg))}catch(e){}}
 mark();
